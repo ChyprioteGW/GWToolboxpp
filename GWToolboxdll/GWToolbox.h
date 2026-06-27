@@ -34,8 +34,6 @@ public:
     static void SignalTerminate(bool detach_dll = true);
     static void RequestTerminate();
     static void Update(GW::HookStatus* status = nullptr);
-    static void Enable();
-    static void Disable();
     static bool CanTerminate();
 
     static ToolboxIni* OpenSettingsFile(bool fresh = false);
