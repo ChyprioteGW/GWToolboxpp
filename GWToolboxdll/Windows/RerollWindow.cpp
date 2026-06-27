@@ -573,6 +573,9 @@ void RerollWindow::Draw(IDirect3DDevice9*)
             available_chars_snapshot.assign(available_chars_ptr->begin(), available_chars_ptr->end());
             available_chars_vector = available_chars_snapshot;
             std::ranges::sort(available_chars_vector, [](const auto& a, const auto& b) {
+                if (a.is_pvp() != b.is_pvp()) {
+                    return !a.is_pvp();
+                }
                 return std::wstring_view(a.player_name) < std::wstring_view(b.player_name);
             });
         }
